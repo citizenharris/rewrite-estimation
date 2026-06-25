@@ -1,0 +1,58 @@
+# Default state for all rules
+default: true
+
+# MD004/ul-style - Unordered list style
+MD004:
+  style: "consistent"  # Don't mix list styles - either all * or all -
+
+# MD013/line-length - Line length
+MD013:
+  line_length: 120
+  # Allow longer lines for code blocks
+  code_blocks: true
+  code_block_line_length: 1000
+  # Don't enforce line length inside tables - cells (e.g. dense reference
+  # tables) can't be soft-wrapped without breaking the table
+  tables: false
+
+# MD024/no-duplicate-heading/no-duplicate-header - Multiple headings with the same content
+MD024:
+  # Only flag duplicate headings under the same parent (allow nested dups)
+  siblings_only: true
+
+# MD026/no-trailing-punctuation - Trailing punctuation in heading
+MD026: false
+
+# MD029/ol-prefix - Ordered list item prefix
+MD029:
+  # one_or_ordered: allow either 1./1./1. or 1./2./3., each list must be
+  # internally consistent. `one`: 1. 1. 1., `ordered`: 1. 2. 3.
+  style: "one_or_ordered"
+
+# MD033/no-inline-html - Inline HTML
+MD033: false  # Allow any inline HTML/XML (good for structured prompts)
+
+# MD036/no-emphasis-as-heading - Emphasis used instead of a heading
+# Disabled: bold labels (e.g. **"example question"**, **1. point**) are an
+# intentional convention in skill/prompt files; promoting them to real
+# headings would pollute the document structure
+MD036: false
+
+# MD040/fenced-code-language - Fenced code blocks should have a language specified
+MD040: true
+
+# MD041/first-line-heading/first-line-h1 - First line in a file should be a top-level heading
+MD041: false
+
+# MD049/emphasis-style - Emphasis (italic) style
+MD049:
+  style: "underscore"  # _italic_
+
+# MD050/strong-style - Strong (bold) style
+MD050:
+  style: "asterisk"  # **bold**
+
+# MD060/table-column-style - Table pipe alignment
+# Disabled: aligning pipes when one cell is long pads every row to that width,
+# hurting readability in dense reference tables. Also formatting aligns tables automatically
+MD060: false
